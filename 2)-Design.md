@@ -32,18 +32,20 @@ The application requires handling several different player actions, such as sele
 
 Without a structured approach, these actions would accumulate inside a central controller class, making the system harder to maintain, extend, or modify. The Command pattern proved to be a suitable solution through encapsulating every player action as its own command object. This keeps responsibilities separated, reduces conditional logic, and allows new actions to be added without changing existing code.
 ### Usage:
-* A `Command` interface defines a single method: `execute()`
+* A `Command` abstract class fully executes through a single method: `execute()`
 * Each gameplay interaction is represented as a separate command class, such as:
-> * `AnswerQuestionCommand`
-> * `EnterPlayerNameCommand`
-> * `ExitGameCommand`
-> * `GenerateEventLogCommand`
-> * `GenerateReportCommand`
+> * `StartGameCommand`
 > * `LoadFileCommand`
-> * `SelectCategoryCommand`
 > * `SelectPlayerCountCommand`
+> * `EnterPlayerNameCommand`
+> * `SelectCategoryCommand`
 > * `SelectQuestionCommand`
-* A `CommandInvoker` triggers these commands in response to command line input.
+> * `AnswerQuestionCommand`
+> * `GenerateReportCommand`
+> * `GenerateEventLogCommand`
+> * `ExitGameCommand`
+
+* A `Game` class instantiates concrete commands and passes them to a `CommandInvoker` who executes them.
 
 ## 3. Strategy Pattern (Report Generation)
 ### Justification
@@ -68,25 +70,27 @@ Each class has exactly one reason to change
 ### Examples include:
 * `AbstractQuestionParser` and its subclasses (`CSVParser`, `JSONParser`, `XMLParser`), handle parsing of specific file types. Each parser focuses only on reading and converting its specific format into objects.
 * `Command` and subclasses, encapsulate a single player action (e.g., selecting a category, answering a question, exiting the game) so that each command has one responsibility.
-* `ReportGenerator` and its concrete implementations (`DOCXReportGenerator`, `PDFReportGenerator`, `TXTReportGenerator`), generate game reports in different formats. Each generator is responsible solely for formatting output, not gameplay logic.
+* `ReportGenerator` and its concrete implementations (`DOCXReportGenerator`, `PDFReportGenerator`, `TXTReportGenerator`), generate game reports in different formats. Each generator is responsible solely for formatting output.
+* `Game` is solely responsible for coordinating game flow. It does not contain game logic, or handle UI.
 
 ## 2. Open/Closed Principle (OCP)
 Software entities should be open for extension but closed for modification
 ### Examples include:
-* Adding a new parser format (e.g. YAML) only requires a new subclass of `AbstractQuestionParser`, with no changes to existing code
-* Adding a new report format (e.g. HTML) only needs a new Strategy implementation, i.e. a new subclass of `ReportGeneratorm` with no changes to existing code
-* Adding a new game action only requires a new Command implementation, i.e. a new subclass of `Command`, with no changes to existing code
+* Adding a new parser format (e.g. YAML) only requires a new subclass of `AbstractQuestionParser`
+* Adding a new report format (e.g. HTML) only needs a new Strategy implementation, i.e. a new subclass of `ReportGenerator`
+* Adding a new game action only requires a new Command implementation, i.e. a new subclass of `Command`
 
 ## 3. Liskov Substitution Principle (LSP)
 Subclasses must be replaceable for their parent classes without issues
 ### Examples include:
 * Any parser subclass (`CSVParser`, `JSONParser` or `XMLParser`) can be used wherever an AbstractQuestionParser is expected
 * Any report strategy can replace another because they all follow the same interface
+* Any `Command` subclass can be passed to `CommandInvoker` and executed.
 
 ## 4. Interface Segregation Principle (ISP)
 Classes should not be forced to depend on methods they do not use
 ### Examples include:
-* Command interface has only one method: `execute()`
+* Command exposes only 2 methods, `execute()` and `storeTimestamp()`, both of which are always used
 * ReportStrategy contains only report-related behavior
 * Each parser subclass implements only the methods it actually needs from the abstract parser, avoiding unnecessary dependency on unrelated functionality
 
@@ -100,3 +104,7 @@ High-level modules should not depend on low-level modules; both should depend on
 * High-level module: `LoadFileCommand` relies on...
 * Abstraction: `AbstractQuestionParser` interface
 * Low-level modules: `CSVParser`, `JSONParser`, `XMLParser`
+
+* `CSVEventLogWriter relies on `EventLogEntry` rather than concrete `Command`s for event logging
+
+
