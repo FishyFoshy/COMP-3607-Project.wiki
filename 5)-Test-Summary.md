@@ -10,7 +10,12 @@ This test checks to ensure that the CVSParser returns all data from valid cvs fi
 > OptionB = void   
 > OptionC = int   
 > OptionD = empty   
-> QuestionAnswer = B   
+> QuestionAnswer = B 
+
+## testCVSParserFail
+This test checks to ensure that the CVSParser throws and Exception from invalid cvs files.
+### Expected Result
+> Exception instanceof InvalidFileFormatException   
 
 ## testJSONParser
 This test checks to ensure that the JSONParser returns all data from valid json files.
@@ -24,6 +29,11 @@ This test checks to ensure that the JSONParser returns all data from valid json 
 > OptionD = empty   
 > QuestionAnswer = B   
 
+## testJSONParserFail
+This test checks to ensure that the JSONParser throws and Exception from invalid json files.
+### Expected Result
+> Exception instanceof InvalidFileFormatException   
+
 ## testXMLParser
 This test checks to ensure that the XMLParser returns all data from valid xml files.
 ### Expected Result
@@ -35,6 +45,11 @@ This test checks to ensure that the XMLParser returns all data from valid xml fi
 > OptionC = int   
 > OptionD = empty   
 > QuestionAnswer = B   
+
+## testXMLParserFail
+This test checks to ensure that the XMLParser throws and Exception from invalid xml files.
+### Expected Result
+> Exception instanceof InvalidFileFormatException   
 
 ## testInvalidFileType
 This test checks to ensure an Exception is thrown when a file not of type csv, json or xml is entered
