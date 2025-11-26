@@ -1,8 +1,8 @@
 # Multi-Player Jeopardy Game Wiki
 ### Group/Team Members:
-1. Aamir Yatali
-2. Dominic Warrick
-3. Nishant Rogers
+1. Aamir Yatali (816039113)
+2. Dominic Warrick (816039190)
+3. Nishant Rogers (816039538)
 
 ### Project Scope:
 
