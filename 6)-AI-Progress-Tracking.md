@@ -92,6 +92,5 @@
     </dependency>
 </temp>
 
-***
 AI support within VSCode was utilized in writing to a DOCX and PDF, as well as being utilized to get the information from the different file formats for each specific parser class
 ***
