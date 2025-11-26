@@ -5,6 +5,7 @@
 | 1  | November 24th | Nishant Rogers        | What csv parsing libraries are good for importing in Java? Give me the dependencies to use them as well. | Gave me a list of CSV parsing libraries in Java, along with Maven dependencies |
 | 2  | November 24th | Nishant Rogers        | What json parsing libraries are good for importing in Java? Give me the dependencies to use them as well. | Gave me a list of JSON parsing libraries in Java, along with Maven dependencies |
 | 3  | November 24th | Nishant Rogers        | I need a Java library to help me generate PDF files. Which dependencies should I add to my pom.xml? | Gave me a Java library that complied with my request, along with its Maven dependencies |
+| 4  | November 24th | Nishant Rogers        | I need a Java library to help me generate DOCX files. Which dependencies should I add to my pom.xml? | Gave me a Java library that complied with my request, along with its Maven dependencies |
 
 ## Usage of AI support:  
 1. Generated  
@@ -48,5 +49,45 @@
         <groupId>commons-logging</groupId>
         <artifactId>commons-logging</artifactId>
         <version>1.3.5</version>
+    </dependency>
+</temp>
+
+4. Generated
+> <temp>
+    <!-- Apache POI for DOCX report generation -->
+    <dependency>
+    <groupId>org.apache.poi</groupId>
+        <artifactId>poi</artifactId>
+        <version>4.1.2</version>
+    </dependency>
+
+    <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml</artifactId>
+        <version>4.1.2</version>
+    </dependency>
+
+    <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml-schemas</artifactId>
+        <version>4.1.2</version>
+    </dependency>
+
+    <dependency>
+        <groupId>org.apache.xmlbeans</groupId>
+        <artifactId>xmlbeans</artifactId>
+        <version>3.1.0</version>
+    </dependency>
+
+    <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-compress</artifactId>
+        <version>1.19</version>
+    </dependency>
+
+    <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-collections4</artifactId>
+        <version>4.4</version>
     </dependency>
 </temp>
