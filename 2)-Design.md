@@ -106,7 +106,7 @@ High-level modules should not depend on low-level modules; both should depend on
 * High-level module: `LoadFileCommand` relies on...
 * Abstraction: `AbstractQuestionParser` interface
 * Low-level modules: `CSVParser`, `JSONParser`, `XMLParser`
-
+---
 * `CSVEventLogWriter relies on the `EventLogEntry` abstraction rather than concrete `Command`s for event logging
 
 
