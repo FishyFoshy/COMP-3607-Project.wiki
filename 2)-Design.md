@@ -4,7 +4,7 @@ This project utilizes three major design patterns:
 2. Command
 3. Strategy
 
-Each pattern solves a specific design problem that the group encountered while creating the class diagram and discussing the proposed coding ideas, and contributes to modularity, maintainability, and extensibility.
+Each pattern solves a specific design problem that the group encountered while designing the system, and contributes to modularity, maintainability, and extensibility.
 
 ## 1. Template Method Design Pattern (Used in File parsing).
 ### Justification
@@ -45,7 +45,7 @@ Without a structured approach, these actions would accumulate inside a central c
 > * `GenerateEventLogCommand`
 > * `ExitGameCommand`
 
-* A `Game` class instantiates concrete commands and passes them to a `CommandInvoker` who executes them.
+* A `CommandCreator` class instantiates concrete commands, which the `Game` class calls upon and passes the concrete commands to a `CommandInvoker` who executes them, storing the execution history.
 
 ## 3. Strategy Pattern (Report Generation)
 ### Justification
@@ -55,12 +55,12 @@ Each format requires a different implementation strategy, but the intent is alwa
 
 Strategy lets the system swap report-generation algorithms at runtime.
 ### Usage:
-* `ReportGenerator` interface defines `generateReport(GameState state, int gameId)`
+* `ReportGenerator` interface defines `generateReport()`
 * Concrete strategies include
 > * `PDFReportGenerator`
 > * `TXTReportGenerator`
 > * `DOCXReportGenerator`
-* `ReportGenerator` selects the strategy based on user-requested output type
+* A `ReportGeneratorCreator` selects the correct strategy based on the requested format, which the `Game` classes passes to the `GenerateReportCommand` to generate a report.
 
 # Solid Principles
 This project was designed specifically to demonstrate clear adherence to all five SOLID principles.
@@ -71,7 +71,9 @@ Each class has exactly one reason to change
 * `AbstractQuestionParser` and its subclasses (`CSVParser`, `JSONParser`, `XMLParser`), handle parsing of specific file types. Each parser focuses only on reading and converting its specific format into objects.
 * `Command` and subclasses, encapsulate a single player action (e.g., selecting a category, answering a question, exiting the game) so that each command has one responsibility.
 * `ReportGenerator` and its concrete implementations (`DOCXReportGenerator`, `PDFReportGenerator`, `TXTReportGenerator`), generate game reports in different formats. Each generator is responsible solely for formatting output.
-* `Game` is solely responsible for coordinating game flow. It does not contain game logic, or handle UI.
+* `Game` is solely responsible for coordinating game flow. It does not contain game logic, handle UI or validation.
+* `CLIController` is solely responsible for interfacing with UI
+* Several `Creator` classes are solely responsible for the proper instantiation of concrete objects such as Commands, File Parsers and Report Generators.
 
 ## 2. Open/Closed Principle (OCP)
 Software entities should be open for extension but closed for modification
@@ -105,6 +107,6 @@ High-level modules should not depend on low-level modules; both should depend on
 * Abstraction: `AbstractQuestionParser` interface
 * Low-level modules: `CSVParser`, `JSONParser`, `XMLParser`
 
-* `CSVEventLogWriter relies on `EventLogEntry` rather than concrete `Command`s for event logging
+* `CSVEventLogWriter relies on the `EventLogEntry` abstraction rather than concrete `Command`s for event logging
 
 
