@@ -1,8 +1,21 @@
 # AI Usage Table
 
-|#   | Date          | Group Member          | AI Prompt          | Code Generated                          |
+|#   | Date          | Group Member          | AI Prompt          | What was Generated                      |
 |----|---------------|-----------------------|--------------------|-----------------------------------------|
-| 1  | Date Template | Group Member Template | AI Prompt Template | Code / Documentation Generated Template |
+| 1  | November 24th | Nishant Rogers        | What csv parsing libraries are good for importing in Java? Give me the dependencies to use them as well. | Gave me a list of CSV parsing libraries in Java, along with Maven dependencies |
 
 ## Usage of AI support:  
-AI Usage Support Template.
+1. Generated  
+> <temp>
+    <dependency>
+        <groupId>com.opencsv</groupId>
+        <artifactId>opencsv</artifactId>
+        <version>5.7.1</version>
+    </dependency>
+
+    <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>3.13.0</version>
+    </dependency>
+</temp>
