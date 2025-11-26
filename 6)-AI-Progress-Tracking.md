@@ -11,6 +11,7 @@
 | 7  | November 25th | Aamir Yatali          | How do I convert an Instant timestamp to this format? "2024-11-10T10:01:30" | Code to convert timestamp to the specified format |
 | 8 | November 24th | Dominic Warrick | scanner sometimes doesnt wait for user input | When Scanner sometimes doesn’t wait for user input, it is almost always caused by leftover newline characters (\n) or mixing different scanner methods (nextInt(), next(), nextLine(), etc.). |
 | 9  | November 25th | Aamir Yatali          | My javadoc isn't showing private fields in classes | Edited pom.xml to show private fields in javadoc |
+| 10 | November 25th | Dominic Warrick | why error: The import org.junit cannot be resolved | Gave dependency and plugin for JUnit and Maven |
 
 ## Usage of AI support:  
 1. Generated  
@@ -196,5 +197,25 @@ System.out.println(formatted); // e.g., 2024-11-10T10:01:30
      </execution>
   </executions>
 </plugin>
+```
+
+10. Generated
+```
+<dependencies>
+    <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>5.10.2</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+
+<build>
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+    </plugin>
+</build>
 ```
 ***
