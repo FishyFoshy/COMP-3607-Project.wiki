@@ -13,7 +13,7 @@ This test checks to ensure that the CVSParser returns all data from valid cvs fi
 > QuestionAnswer = B 
 
 ## testCVSParserFail
-This test checks to ensure that the CVSParser throws and Exception from invalid cvs files.
+This test checks to ensure that the CVSParser throws an Exception from invalid cvs files.
 ### Expected Result
 > Exception instanceof InvalidFileFormatException   
 
@@ -30,7 +30,7 @@ This test checks to ensure that the JSONParser returns all data from valid json 
 > QuestionAnswer = B   
 
 ## testJSONParserFail
-This test checks to ensure that the JSONParser throws and Exception from invalid json files.
+This test checks to ensure that the JSONParser throws an Exception from invalid json files.
 ### Expected Result
 > Exception instanceof InvalidFileFormatException   
 
@@ -47,7 +47,7 @@ This test checks to ensure that the XMLParser returns all data from valid xml fi
 > QuestionAnswer = B   
 
 ## testXMLParserFail
-This test checks to ensure that the XMLParser throws and Exception from invalid xml files.
+This test checks to ensure that the XMLParser throws an Exception from invalid xml files.
 ### Expected Result
 > Exception instanceof InvalidFileFormatException   
 
