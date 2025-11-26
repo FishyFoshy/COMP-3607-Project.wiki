@@ -70,7 +70,7 @@ mvn clean compile exec:java
 ## File formats
 ### Question Bank Input  
 * File extension: `.csv`  
-For the format of the .csv file, the first must be a header row exactly like this:  
+For the format of the .csv file, the first row must be a header row exactly like this:  
 `Category` | `Value` | `Question` | `OptionA` | `OptionB` | `OptionC` | `OptionD` | `CorrectAnswer`  
 Where:
 > 1. Category - Name of the category (e.g., "Variables & Data Types")
@@ -120,7 +120,7 @@ An example entry of the JSON file following that format now would be:
 ***  
 
 * File extension: `.xml`  
-For the format of the .json file:  
+For the format of the .xml file:  
 The root element is `<JeopardyQuestions>` while each question appears inside a `<QuestionItem>` element  
 The required structure inside a `<QuestionItem>` element is as follows:  
 `<Category>`, `<Value>`, `<QuestionText>`, `<Options>`, `<OptionA>` - `<OptionD>`, `<CorrectAnswer>`  
