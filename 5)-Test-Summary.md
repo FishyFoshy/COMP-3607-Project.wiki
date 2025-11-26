@@ -39,3 +39,17 @@ This test checks to ensure that the XMLParser returns all data from valid xml fi
 * OptionC = int
 * OptionD = empty
 * QuestionAnswer = B
+
+***
+
+## testInvalidFileType
+This test checks to ensure an Exception is thrown when a file not of type csv, json or xml is entered
+### Expected Result
+* ErrorMsg = Unsupported file format
+
+***
+
+## testNonExistentFile
+This test checks to ensure an Exception is thrown when a valid file format is entered but cannot be found
+### Expected Result
+* Exception instanceof FileNotFoundException
