@@ -10,5 +10,4 @@ OptionB = void
 OptionC = int
 OptionD = empty
 QuestionAnswer = B
-***
 ## testJSONParser
