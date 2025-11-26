@@ -10,6 +10,7 @@
 | 6  | November 24th | Aamir Yatali          | Give me getters and setters for this class(shown in section below), 1 line each, getters first then setters | Getters and setters for the EventLogEntry class |
 | 7  | November 25th | Aamir Yatali          | How do I convert an Instant timestamp to this format? "2024-11-10T10:01:30" | Code to convert timestamp to the specified format |
 | 8 | November 24th | Dominic Warrick | scanner sometimes doesnt wait for user input | When Scanner sometimes doesn’t wait for user input, it is almost always caused by leftover newline characters (\n) or mixing different scanner methods (nextInt(), next(), nextLine(), etc.). |
+| 9  | November 25th | Aamir Yatali          | My javadoc isn't showing private fields in classes | Edited pom.xml to show private fields in javadoc |
 
 ## Usage of AI support:  
 1. Generated  
@@ -172,5 +173,28 @@ DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss
 String formatted = zdt.format(formatter);
 
 System.out.println(formatted); // e.g., 2024-11-10T10:01:30
+```
+
+9: Generated code:
+```
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-javadoc-plugin</artifactId>
+  <version>3.4.0</version>
+  <configuration>
+     <source>17</source>
+     <encoding>UTF-8</encoding>
+     <doclint>none</doclint> 
+     <show>private</show> 
+  </configuration>
+  <executions>
+     <execution>
+         <id>attach-javadocs</id>
+         <goals>
+           <goal>jar</goal> 
+         </goals>
+     </execution>
+  </executions>
+</plugin>
 ```
 ***
