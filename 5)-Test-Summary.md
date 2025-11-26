@@ -227,8 +227,7 @@ This test ensures that the GenerateEventLogCommand creates the event log file
 ## testReportGeneratedDOCX
 This test ensures that the report generated is formatted correctly
 ### Expected Result
-JEOPARDY PROGRAMMING GAME REPORT  
-
+JEOPARDY PROGRAMMING GAME REPORT
 ===================================
 Case ID: GAME001
 Players: Alice
