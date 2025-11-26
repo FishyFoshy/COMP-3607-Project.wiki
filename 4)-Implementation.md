@@ -68,17 +68,92 @@ mvn clean compile exec:java
 6. Afterward, a process mining event log of all system interactions is generated as: `game_event_log.csv` in the root directory.  
 
 ## File formats
-### Question Bank Input
-* .csv
-* .json
-* .xml
+### Question Bank Input  
+* File extension: `.csv`  
+For the format of the .csv file, the first must be a header row exactly like this:  
+`Category` | `Value` | `Question` | `OptionA` | `OptionB` | `OptionC` | `OptionD` | `CorrectAnswer`  
+Where:
+> 1. Category - Name of the category (e.g., "Variables & Data Types")
+> 2. Value - Point value (100–500)
+> 3. Question - The question text
+> 4. OptionA–OptionD - The four multiple-choice answers
+> 5. CorrectAnswer - One of "A", "B", "C", or "D"  
+  
+An example row of the CSV file following that header format now would be:  
+> `Variables & Data Types` | `100` | `Which of the following declares an integer variable in C++?` | `int num;` | `float num;` | `num int;` | `integer num;` | `A`  
+***  
+
+* File extension: `.json`  
+For the format of the .json file, each element is an object with five required fields:  
+`Category`, `Value`, `Question`, `Options`, `CorrectAnswer`  
+Where:
+> 1. `Category` - is a string that displays the name of the category (e.g., "Variables & Data Types")
+> 2. `Value` - number that displays the question's point value (100–500)
+> 3. `Question` - is a string that displays the question text
+> 4. `Options` - is an object containing keys "A", "B", "C", "D", that map to four multiple-choice answers  
+An example of the `Options` field would occur as follows:  
+"Options": {  
+    "A": "...",  
+    "B": "...",  
+    "C": "...",  
+    "D": "..."  
+}
+> 5. `CorrectAnswer` - is a string that displays the correct answer, being "A", "B", "C", or "D"  
+
+An example entry of the JSON file following that format now would be:  
+
+>  <temp>
+    {  
+        "Category": "Variables & Data Types",  
+        "Value": 100,  
+        "Question": "Which of the following declares an integer variable in C++?",  
+        "Options": {  
+            "A": "int num;",  
+            "B": "float num;",  
+            "C": "num int;",  
+            "D": "integer num;"  
+            },  
+        "CorrectAnswer": "A"  
+    }  
+</temp>
+
+***  
+
+* File extension: `.xml`  
+For the format of the .json file:  
+The root element is `<JeopardyQuestions>` while each question appears inside a `<QuestionItem>` element  
+The required structure inside a `<QuestionItem>` element is as follows:  
+`<Category>`, `<Value>`, `<QuestionText>`, `<Options>`, `<OptionA>` - `<OptionD>`, `<CorrectAnswer>`  
+Where:  
+> 1. `<Category>` - Name of the category (e.g., "Variables & Data Types")  
+> 2. `<Value>` - Point value (100–500)
+> 3. `<QuestionText>` - The question text
+> 4. `<Options>` - Container for all <Options>
+> 5. `<OptionA>` - <OptionD> - The four multiple-choice answers
+> 6. `<CorrectAnswer>` - One of "A", "B", "C", or "D"  
+
+An example entry of the XML file following that format now would be:  
+>  <temp>
+    <QuestionItem>
+        <Category>Variables & Data Types</Category>
+        <Value>100</Value>
+        <QuestionText>Which of the following declares an integer variable in C++?</QuestionText>
+        <Options>
+            <OptionA>int num;</OptionA>
+            <OptionB>float num;</OptionB>
+            <OptionC>num int;</OptionC>
+            <OptionD>integer num;</OptionD>
+        </Options>
+        <CorrectAnswer>A</CorrectAnswer>
+    </QuestionItem>
+</temp>
+
+***  
 
 ### Report Generation Output
 * .txt
 * .docx
 * .pdf
 
-
-***
 
 ***
