@@ -230,12 +230,13 @@ This test ensures that the report generated is formatted correctly
 JEOPARDY PROGRAMMING GAME REPORT   
 \=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=\=   
 Case ID: GAME001   
-Players: Alice
-Gameplay Summary:
-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
-Turn 1: Alice selected Functions for 100 pts
-Question: Which keyword is used to define a function returning no value?
-Answer: void - Correct (+100 pts)
+Players: Alice   
+Gameplay Summary:   
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-   
+Turn 1: Alice selected Functions for 100 pts   
+Question: Which keyword is used to define a function returning no value?   
+Answer: void - Correct (+100 pts)   
 Score after turn: Alice = 100
-Final Scores:
+
+Final Scores:   
 Alice: 100
