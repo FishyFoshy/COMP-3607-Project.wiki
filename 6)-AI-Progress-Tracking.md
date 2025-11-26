@@ -9,6 +9,7 @@
 | 5 | November 24th | Dominic Warrick | I want to read from a List without removing any elements and have the list wrap around from end to beginning | Gave an example of modulo indexing for a List in a loop |
 | 6  | November 24th | Aamir Yatali          | Give me getters and setters for this class(shown in section below), 1 line each, getters first then setters | Getters and setters for the EventLogEntry class |
 | 7  | November 25th | Aamir Yatali          | How do I convert an Instant timestamp to this format? "2024-11-10T10:01:30" | Code to convert timestamp to the specified format |
+| 8 | November 24th | Dominic Warrick | scanner sometimes doesnt wait for user input | When Scanner sometimes doesn’t wait for user input, it is almost always caused by leftover newline characters (\n) or mixing different scanner methods (nextInt(), next(), nextLine(), etc.). |
 
 ## Usage of AI support:  
 1. Generated  
@@ -97,10 +98,12 @@
 
 AI support within VSCode was utilized in writing to a DOCX and PDF, as well as being utilized to get the information from the different file formats for each specific parser class
 
-5. Generated   
-`for (int i = 0; i < 20; i++) {`    
-`    System.out.println(list.get(i % list.size()));`    
-`}`
+5. Generated
+```
+for (int i = 0; i < 20; i++) { 
+    System.out.println(list.get(i % list.size()));
+}
+```
 
 6. Prompt code:
 ```
