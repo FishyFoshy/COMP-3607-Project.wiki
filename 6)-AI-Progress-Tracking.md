@@ -12,6 +12,7 @@
 | 8 | November 24th | Dominic Warrick | scanner sometimes doesnt wait for user input | When Scanner sometimes doesn’t wait for user input, it is almost always caused by leftover newline characters (\n) or mixing different scanner methods (nextInt(), next(), nextLine(), etc.). |
 | 9  | November 25th | Aamir Yatali          | My javadoc isn't showing private fields in classes | Edited pom.xml to show private fields in javadoc |
 | 10 | November 25th | Dominic Warrick | why error: The import org.junit cannot be resolved | Gave dependency and plugin for JUnit and Maven |
+| 11 | November 25th | Dominic Warrick | how to do tests for file parsing | Gave a test for successful file read |
 
 ## Usage of AI support:  
 1. Generated  
@@ -217,5 +218,44 @@ System.out.println(formatted); // e.g., 2024-11-10T10:01:30
         <version>3.2.5</version>
     </plugin>
 </build>
+```
+
+11. Generated
+```import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class FileParserTest {
+
+    @TempDir
+    Path tempDir;
+
+    @Test
+    void testReadLinesSuccess() throws Exception {
+        // Create a temp file
+        Path file = tempDir.resolve("commands.txt");
+
+        // Write test content
+        Files.writeString(file,
+                "loadFile game.txt\n" +
+                "SelectPlayerCount 3\n" +
+                "\n" +                     // blank line (should be ignored)
+                "ExitGame\n");
+
+        // Call parser
+        List<String> lines = FileParser.readLines(file.toString());
+
+        // Assertions
+        assertEquals(3, lines.size());
+        assertEquals("loadFile game.txt", lines.get(0));
+        assertEquals("SelectPlayerCount 3", lines.get(1));
+        assertEquals("ExitGame", lines.get(2));
+    }
+}
 ```
 ***
