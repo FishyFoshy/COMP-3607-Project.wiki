@@ -40,8 +40,6 @@ This test checks to ensure that the XMLParser returns all data from valid xml fi
 * OptionD = empty
 * QuestionAnswer = B
 
-***
-
 ## testInvalidFileType
 This test checks to ensure an Exception is thrown when a file not of type csv, json or xml is entered
 ### Expected Result
