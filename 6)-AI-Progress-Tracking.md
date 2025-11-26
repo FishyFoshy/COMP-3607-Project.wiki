@@ -7,6 +7,8 @@
 | 3  | November 24th | Nishant Rogers        | I need a Java library to help me generate PDF files. Which dependencies should I add to my pom.xml? | Gave me a Java library that complied with my request, along with its Maven dependencies |
 | 4  | November 24th | Nishant Rogers        | I need a Java library to help me generate DOCX files. Which dependencies should I add to my pom.xml? | Gave me a Java library that complied with my request, along with its Maven dependencies |
 | 5 | November 24th | Dominic Warrick | I want to read from a List without removing any elements and have the list wrap around from end to beginning | Gave an example of modulo indexing for a List in a loop |
+| 6  | November 24th | Aamir Yatali          | Give me getters and setters for this class(shown in section below), 1 line each, getters first then setters | Getters and setters for the EventLogEntry class |
+| 7  | November 25th | Aamir Yatali          | How do I convert an Instant timestamp to this format? "2024-11-10T10:01:30" | Code to convert timestamp to the specified format |
 
 ## Usage of AI support:  
 1. Generated  
@@ -93,10 +95,79 @@
     </dependency>
 </temp>
 
+AI support within VSCode was utilized in writing to a DOCX and PDF, as well as being utilized to get the information from the different file formats for each specific parser class
+
 5. Generated   
 `for (int i = 0; i < 20; i++) {`    
 `    System.out.println(list.get(i % list.size()));`    
 `}`
 
-AI support within VSCode was utilized in writing to a DOCX and PDF, as well as being utilized to get the information from the different file formats for each specific parser class
+6. Prompt code:
+```
+ public class EventLogEntry { 
+    public String caseID; 
+    public String playerID; 
+    public String activity; 
+    public LocalDateTime timestamp; 
+    public String category; 
+    public int questionValue; 
+    public String answerGiven; 
+    public String result; 
+    public int scoreAfterPlay; 
+    public EventLogEntry(){}; }
+```
+Generated code:
+```
+public class EventLogEntry {
+    private String caseID;
+    private String playerID;
+    private String activity;
+    private LocalDateTime timestamp;
+    private String category;
+    private int questionValue;
+    private String answerGiven;
+    private String result;
+    private int scoreAfterPlay;
+
+    public EventLogEntry() {}
+
+    // Getters
+    public String getCaseID() { return caseID; }
+    public String getPlayerID() { return playerID; }
+    public String getActivity() { return activity; }
+    public LocalDateTime getTimestamp() { return timestamp; }
+    public String getCategory() { return category; }
+    public int getQuestionValue() { return questionValue; }
+    public String getAnswerGiven() { return answerGiven; }
+    public String getResult() { return result; }
+    public int getScoreAfterPlay() { return scoreAfterPlay; }
+
+    // Setters
+    public void setCaseID(String caseID) { this.caseID = caseID; }
+    public void setPlayerID(String playerID) { this.playerID = playerID; }
+    public void setActivity(String activity) { this.activity = activity; }
+    public void setTimestamp(LocalDateTime timestamp) { this.timestamp = timestamp; }
+    public void setCategory(String category) { this.category = category; }
+    public void setQuestionValue(int questionValue) { this.questionValue = questionValue; }
+    public void setAnswerGiven(String answerGiven) { this.answerGiven = answerGiven; }
+    public void setResult(String result) { this.result = result; }
+    public void setScoreAfterPlay(int scoreAfterPlay) { this.scoreAfterPlay = scoreAfterPlay; }
+}
+```
+
+7: Generated code:
+```
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+
+Instant timestamp = Instant.now();
+ZonedDateTime zdt = timestamp.atZone(ZoneId.systemDefault());
+
+DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+String formatted = zdt.format(formatter);
+
+System.out.println(formatted); // e.g., 2024-11-10T10:01:30
+```
 ***
