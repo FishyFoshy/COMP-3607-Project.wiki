@@ -237,6 +237,6 @@ This test ensures that the report generated is formatted correctly
 > Question: Which keyword is used to define a function returning no value?   
 > Answer: void - Correct (+100 pts)   
 > Score after turn: Alice = 100
-
+>
 > Final Scores:   
 > Alice: 100
